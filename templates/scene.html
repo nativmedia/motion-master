@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SCENE — ganti judul</title>
+<!-- Salin file ini ke folder proyek: proyek/scenes/nama.html, dan salin folder engine/ ke proyek/engine/ -->
+<link rel="stylesheet" href="../engine/mg.css">
+<style>
+  /* Token brand per proyek — ganti di sini, bukan di mg.css */
+  :root { --bg: #0B0B10; --ink: #F5F3EE; --accent: #FF4D2E; --accent-2: #FFD43B; }
+  /* Posisi elemen: pakai px untuk 1080×1920. Zona aman 9:16: atas 220, bawah 420, kiri 60, kanan 160. */
+</style>
+</head>
+<body>
+<div class="mg-stage">
+  <!-- lapisan AMBIENT (selalu ada yang hidup): grid, glow, grain -->
+  <div class="mg-gridbg"></div>
+  <div class="mg-glow g1" style="width:900px;height:900px;left:-300px;top:-200px;background:var(--accent)"></div>
+</div>
+<script type="module">
+import { createScene, kinetic, counter, barChart, drawSVG, lowerThird, captions, wipe, enter, exit,
+         parseSRT, cuesFromWords, beatsMs, snapToBeat, stagger, utils } from '../engine/mg.js';
+
+const DUR = 10000;                                   // = panjang VO (ms) bila ada VO
+const scene = createScene({ format: '9:16', fps: 30, duration: DUR /*, audio: '../audio/vo.wav' (preview saja) */ });
+const { tl } = scene;
+
+// AMBIENT — satu tween panjang per lapisan, mulai di 0
+tl.add('.g1', { x: 200, y: 140, scale: 1.2, duration: DUR, ease: 'inOutSine' }, 0);
+
+// BEAT 1 — hook (0–2.5 s). Tulis dulu: "Beat ini membuat penonton percaya ___."
+kinetic(scene, 'Kalimat <em>hook</em> di sini', { at: 200, style: 'rise', className: 'mg-h1 mg-center', css: { top: '700px' }, hold: 1800 });
+
+// BEAT 2 … dst. Posisi pakai ms absolut atau '<' / '<<' / '<+=n' — JANGAN '+=' (dihitung dari akhir timeline).
+
+// CAPTION — dari WhisperX:  const words = await (await fetch('../audio/vo.words.json')).json();
+// captions(scene, cuesFromWords(words));
+
+scene.start();
+</script>
+</body>
+</html>

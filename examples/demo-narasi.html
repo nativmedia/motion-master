@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Demo — Motion Master (9:16)</title>
+<link rel="stylesheet" href="../engine/mg.css">
+<style>
+  :root { --accent: #FF4D2E; --accent-2: #FFD43B; }
+  .hook { top: 430px; }
+  .phone { left: 350px; top: 290px; width: 380px; }
+  .steps { top: 1050px; }
+  .kick { top: 300px; }
+  .num { left: 0; right: 0; text-align: center; top: 340px; }
+  .bars { left: 130px; top: 640px; }
+  .l3 { left: 70px; top: 900px; }
+  .close { top: 520px; }
+</style>
+</head>
+<body>
+<div class="mg-stage">
+  <div class="mg-gridbg"></div>
+  <div class="mg-glow g1" style="width:900px;height:900px;left:-300px;top:-200px;background:#FF4D2E"></div>
+  <div class="mg-glow g2" style="width:800px;height:800px;right:-320px;bottom:-100px;background:#FFB020;opacity:.28"></div>
+</div>
+<script type="module">
+import { createScene, kinetic, counter, barChart, drawSVG, lowerThird, captions, wipe, enter, exit, parseSRT, stagger } from '../engine/mg.js';
+
+const scene = createScene({ format: '9:16', fps: 30, background: 'var(--bg)', duration: 15000 });
+const { tl } = scene;
+
+// AMBIENT — lapisan hidup di belakang (tidak pernah ada frame mati)
+tl.add('.g1', { x: 220, y: 160, scale: 1.25, duration: 15000, ease: 'inOutSine' }, 0);
+tl.add('.g2', { x: -180, y: -240, scale: 0.85, duration: 15000, ease: 'inOutSine' }, 0);
+tl.add('.mg-gridbg', { y: [-45, 45], duration: 15000, ease: 'linear' }, 0);
+
+// 1 · HOOK — kinetic typography (0–3 s)
+const k1 = kinetic(scene, 'Teknik motion', { at: 150, style: 'scramble', className: 'mg-kicker mg-center kick', duration: 700 });
+const hook = kinetic(scene, 'Berhenti<br><em>scroll.</em>', { at: 450, style: 'slam', className: 'mg-display mg-center hook', gap: 140 });
+tl.add(hook, { scale: [1, 1.06], duration: 1800, ease: 'linear' }, 1000);       // dorongan pelan saat hold
+exit(scene, [k1, hook], 2700, { opacity: 0, scale: 0.9, filter: 'blur(12px)' });
+wipe(scene, { at: 2650, color: 'var(--accent)', direction: 'up' });
+
+// 2 · EXPLAINER — SVG line drawing (3.3–7.5 s)
+const phone = drawSVG(scene, `
+<svg viewBox="0 0 200 360" fill="none" stroke="#F5F3EE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="20" y="10" width="160" height="320" rx="28"/>
+  <line x1="80" y1="34" x2="120" y2="34"/>
+  <polygon points="82,140 82,220 146,180" fill="#FF4D2E" stroke="#FF4D2E"/>
+  <path d="M40 280 Q60 262 80 280 T120 280 T160 280" stroke="#FFD43B"/>
+</svg>`, { at: 3300, duration: 1300, stagger: 160, css: {} });
+phone.classList.add('phone');
+tl.add(phone, { rotate: [-6, 3], y: [40, -10], duration: 4200, ease: 'inOutSine' }, 3300);
+const steps = kinetic(scene, 'Ide <em>→</em> Gerak <em>→</em> Suara', { at: 4300, style: 'rise', className: 'mg-h2 mg-center steps', gap: 70 });
+exit(scene, [phone, steps], 7200, { opacity: 0, y: -60, filter: 'blur(10px)' });
+
+// 3 · INFOGRAFIS — counter + bar chart (7.5–11.5 s)  (angka = contoh, ganti dengan data asli)
+const k3 = kinetic(scene, 'Contoh data', { at: 7500, style: 'type', className: 'mg-kicker mg-center kick' });
+const num = counter(scene, { to: 1250000, at: 7650, duration: 1800, suffix: '', className: 'num' });
+const bars = barChart(scene, [
+  { label: 'Tanpa motion', value: 18 },
+  { label: 'Teks statis', value: 41 },
+  { label: 'Motion + sinkron VO', value: 87, color: 'var(--accent-2)' },
+], { at: 8300, suffix: '%', max: 100, width: 820 });
+bars.wrap.classList.add('bars');
+exit(scene, [k3, num, bars.wrap], 11200, { opacity: 0, x: -80 });
+
+// 4 · LOWER-THIRD + penutup (11.5–15 s)
+lowerThird(scene, { title: 'Nama Kreator', subtitle: 'Motion designer · Indonesia', at: 11500, hold: 2200, css: {} }).classList.add('l3');
+kinetic(scene, 'Semua dibuat<br>dari <em>kode.</em>', { at: 11900, style: 'blur', className: 'mg-h1 mg-center close' });
+
+// CAPTION karaoke dari SRT (biasanya hasil WhisperX: scripts/words.py)
+captions(scene, parseSRT(`
+1
+00:00:00,300 --> 00:00:02,600
+berhenti scroll dulu sebentar
+
+2
+00:00:03,300 --> 00:00:07,000
+ide jadi gerak lalu jadi suara
+
+3
+00:00:07,500 --> 00:00:11,000
+lihat bedanya di angka ini
+
+4
+00:00:11,500 --> 00:00:14,600
+dan semuanya dibuat dari kode
+`), { highlight: '#FFD43B' });
+
+const grain = scene.el('<div class="mg-grain"></div>');
+tl.add(grain, { x: [0, 30], y: [0, -20], duration: 15000, ease: 'steps(90)' }, 0);
+
+scene.start();
+</script>
+</body>
+</html>
