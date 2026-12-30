@@ -1,3 +1,13 @@
+# Motion Master
+
+Panduan agen AI untuk merancang dan merender motion graphics dalam beberapa rasio layar.
+
+**Mulai di sini**
+
+Pilih rasio dan frame rate sebelum menyusun adegan. Coba render pendek untuk memeriksa tipografi dan area aman sebelum membuat versi final.
+
+---
+
 # Motion Master — studio motion graphics untuk AI agent
 
 Satu skill yang membuat AI agent (Claude, dan agent lain yang mendukung Agent Skills) bisa membuat
